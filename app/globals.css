@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-scrolldown: scrolldown 2s ease-in-out infinite;
+
+  @keyframes scrolldown {
+    0% {
+      transform: translateY(-100%);
+    }
+    50% {
+      transform: translateY(100%);
+    }
+    100% {
+      transform: translateY(100%);
+    }
+  }
+}
