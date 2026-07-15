@@ -5,6 +5,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { GallerySection } from "@/components/sections/GallerySection";
 import { MusicSection } from "@/components/sections/MusicSection";
+import { DiarySection } from "@/components/sections/DiarySection";
 import { ThoughtsSection } from "@/components/sections/ThoughtsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 
@@ -17,6 +18,7 @@ export default function Page() {
         <AboutSection />
         <GallerySection />
         <MusicSection />
+        <DiarySection />
         <ThoughtsSection />
         <ContactSection />
         <Footer />
