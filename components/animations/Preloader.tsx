@@ -7,6 +7,7 @@ export function Preloader() {
   const container = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const [isDone, setIsDone] = useState(false);
 
   useEffect(() => {
@@ -23,11 +24,19 @@ export function Preloader() {
     });
 
     // Animate counter
-    tl.to(counterRef.current, {
-      innerText: 100,
+    const count = { val: 0 };
+    tl.to(count, {
+      val: 100,
       duration: 2,
-      snap: { innerText: 1 },
       ease: "power2.inOut",
+      onUpdate: () => {
+        if (counterRef.current) {
+          counterRef.current.innerText = Math.round(count.val).toString();
+        }
+        if (progressRef.current) {
+          progressRef.current.style.width = `${count.val}%`;
+        }
+      },
     });
 
     // Fade out text
@@ -59,14 +68,23 @@ export function Preloader() {
   return (
     <div
       ref={container}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#050505] text-white"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050505] text-white"
     >
-      <div ref={textRef} className="flex flex-col items-center gap-4">
-        <div className="font-serif text-3xl font-light tracking-widest text-white/90">
-          LOADING...
+      <div ref={textRef} className="flex flex-col items-center gap-6">
+        <div className="font-serif text-4xl md:text-5xl font-light tracking-[0.2em] text-white/90">
+          LOADING
         </div>
-        <div className="font-mono text-sm text-white/50">
-          <span ref={counterRef}>0</span>%
+        <div className="flex items-center gap-4">
+          <div className="w-24 md:w-48 h-[1px] bg-white/10 relative overflow-hidden">
+            <div 
+              ref={progressRef}
+              className="absolute top-0 left-0 h-full bg-white/60" 
+              style={{ width: '0%' }}
+            />
+          </div>
+          <div className="font-mono text-xs md:text-sm text-white/50 w-12 text-right">
+            <span ref={counterRef}>0</span>%
+          </div>
         </div>
       </div>
     </div>
