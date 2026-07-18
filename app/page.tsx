@@ -8,6 +8,7 @@ import { MusicSection } from "@/components/sections/MusicSection";
 import { DiarySection } from "@/components/sections/DiarySection";
 import { ThoughtsSection } from "@/components/sections/ThoughtsSection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { BirthdayEvent } from "@/components/animations/BirthdayEvent";
 
 export default function Page() {
   return (
@@ -22,6 +23,7 @@ export default function Page() {
         <ThoughtsSection />
         <ContactSection />
         <Footer />
+        <BirthdayEvent />
       </main>
     </SmoothScroll>
   );
